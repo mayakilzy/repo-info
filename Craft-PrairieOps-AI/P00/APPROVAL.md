@@ -33,15 +33,11 @@
 ## Publication status (honest record)
 
 - **Documentation repository (repo-info):** this directory is published on `main`.
-- **Application repository (Craft-PrairieOps-AI):** push attempted with the provided
-  fine-grained token; GitHub returned 403 (`Permission to mayakilzy/Craft-PrairieOps-AI.git
-  denied to mayakilzy`). The token can read the repository (it is public) but was created
-  before this repository existed, so its repository selection does not include it for
-  write access. **Fix required from the owner:** edit the token (Settings → Developer
-  settings → Fine-grained tokens) and add `Craft-PrairieOps-AI` to its repository access
-  with **Contents: Read and write**, or set access to "All repositories". No code change
-  is needed — the approved commits (`main` head `75b6247`) will be pushed unchanged the
-  moment the token is authorized.
+- **Application repository (Craft-PrairieOps-AI):** **PUBLISHED.** The first
+  provided fine-grained token could not push (GitHub 403 — its repository selection
+  predated this repository). The owner (Ayman) supplied an updated token the same day;
+  `main` was pushed successfully on 2026-12-22 with the full commit history preserved
+  (head `75b6247`, no force-push), and the push was verified with a fresh clone.
 
 *Prepared by the implementation engineer (GLM, z.ai). No secrets or credentials are
 included in any uploaded material.*
