@@ -1,0 +1,60 @@
+All checks passed!
+35 files already formatted
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.54 kB │ gzip:  0.34 kB
+dist/assets/index-IzrFuJVA.css    6.36 kB │ gzip:  1.96 kB
+dist/assets/index-R4Fzt_W4.js   271.25 kB │ gzip: 85.99 kB
+
+✓ built in 156ms
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.6.0
+rootdir: /home/z/my-project
+configfile: pytest.ini
+plugins: Faker-40.1.2, metadata-3.1.1, asyncio-1.3.0, ddtrace-4.2.2, cov-7.0.0, json-report-1.5.0, anyio-4.13.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 42 items
+
+tests/integration/test_demo_endpoints.py .....                           [ 11%]
+tests/integration/test_farm_fields.py ....                               [ 21%]
+tests/integration/test_persistence_and_reset.py .....                    [ 33%]
+tests/integration/test_system_endpoints.py ......                        [ 47%]
+tests/ui/test_shell_smoke.py .............                               [ 78%]
+tests/unit/test_seeding.py .........                                     [100%]
+
+=============================== warnings summary ===============================
+tests/ui/test_shell_smoke.py::test_route_renders[desktop-/-Craft PrairieOps AI]
+  /home/z/.venv/lib/python3.12/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/ui/test_shell_smoke.py::test_route_renders[desktop-/-Craft PrairieOps AI]
+  /home/z/.venv/lib/python3.12/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 42 passed, 2 warnings in 12.88s ========================
+=== verify_phase P00: 6 steps ===
+
+--- backend-lint: ruff check api tests scripts migrations (cwd=.)
+--- backend-lint: PASS in 0.0s
+
+--- backend-format: ruff format --check api tests scripts migrations (cwd=.)
+--- backend-format: PASS in 0.0s
+
+--- web-typecheck: npm --silent run typecheck (cwd=web)
+--- web-typecheck: PASS in 1.7s
+
+--- web-lint: npm --silent run lint (cwd=web)
+--- web-lint: PASS in 1.6s
+
+--- web-build: npm --silent run build (cwd=web)
+--- web-build: PASS in 0.4s
+
+--- tests: /home/z/.venv/bin/python3 -m pytest tests -v --tb=short (cwd=.)
+--- tests: PASS in 14.8s
+
+=== P00 summary: 6/6 steps passed ===
+P00: ALL CHECKS PASSED
