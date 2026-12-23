@@ -1,0 +1,71 @@
+# P02 — Final approval and merge record (2026-12-23)
+
+**Decision:** P02 APPROVED — Ayman (Project Owner) / ChatGPT (Technical Supervisor), 2026-12-23,
+based on the independent review of the review-02 implementation (`7bfbcf3`, branch head `bf75c9f`).
+No further general review iteration required.
+
+## Pre-merge maintenance correction (approval Step 1)
+
+Narrow correction applied on the same branch, scope not reopened:
+
+- **Acreage persistence minimum (0.01 ac)** enforced for declared field acreage on create,
+  patch and import (GeoJSON and CSV paths share the validator); the minimum is a named
+  constant (`geo.MIN_DECLARED_AREA_AC`) and error responses name the value.
+- **Legacy zero-area safety:** `compare_area` is now a total function — non-positive declared or
+  computed values (legacy rows only; impossible through the API since the minimum) compare
+  structurally as `REVIEW_REQUIRED` instead of raising, so no legacy record can turn a field
+  read into an unhandled exception.
+- **`disposable_demo` guard:** `import/commit` refuses the acknowledgment outside an explicitly
+  enabled demo environment (`400 demo_mode_required`) — imports cannot be marked disposable
+  merely by the flag when demo mode is off.
+- **Regression tests:** 6 focused integration tests + 2 unit tests (below-minimum create/patch,
+  per-row import rejection, legacy zero-area read 200, demo_mode_required, plain import unaffected,
+  constant consistency, structural comparison).
+
+**Maintenance verification:** `python scripts/verify_phase.py P02` → exit 0, **8/8 steps,
+296 tests (67 unit, 200 integration, 29 UI)**; acceptance P01 35/35 + P02 72/72 PASS.
+Log: `assets_p02/verify_output_maintenance.txt`.
+
+## Tested commits
+
+| Commit | Role |
+| --- | --- |
+| `062c318` | original P02 implementation (reviewed in review-01) |
+| `2d96925` | review-01 corrections |
+| `7bfbcf3` | review-02 corrections (the tested implementation named in the approval) |
+| `f76dd14` | pre-merge maintenance correction (Step 1) |
+| `b5b4351` | merge into `main` (`--no-ff`, history preserved) |
+
+## Merge record
+
+- Merge commit: **`b5b4351`** (https://github.com/mayakilzy/Craft-PrairieOps-AI/commit/b5b4351),
+  `--no-ff`, full history preserved; branch `p02-farm-digital-twin` retained.
+- **Verification rerun on the merged `main` baseline:** `python scripts/verify_phase.py P02`
+  → exit 0, **8/8 steps, 296 tests (67 unit, 200 integration, 29 UI)**, acceptance
+  P01 35/35 + P02 72/72 PASS.
+  Log: `assets_p02/verify_output_merged_main.txt`.
+- All previous reports and evidence preserved (P02_2026-12-23.md, review-01, review-02,
+  acceptance and verification logs, screenshots).
+
+## Standing limitations (accepted at approval)
+
+- Geospatial overlap detection is a sampled predicate (vertices, edge midpoints, interior probes,
+  proper crossings) — accepted for the demonstration scope; no GIS redesign undertaken.
+- The three open Dependabot alerts could not be enumerated with the token's `security_events`
+  scope; local `pip-audit`/`npm audit` on the pinned manifests are clean. Owner follow-up
+  recommended (see review-02 report §2).
+
+---
+
+## Publication record (documentation repository copy)
+
+- **Approved implementation (review-02 tested):** `7bfbcf33480627fafe5159fcc93a8b8da5e7577c` (`7bfbcf3`)
+  — https://github.com/mayakilzy/Craft-PrairieOps-AI/commit/7bfbcf33480627fafe5159fcc93a8b8da5e7577c
+- **Pre-merge maintenance correction (Step 1):** `f76dd14` — verify 8/8 steps, 296 tests
+  (log: `P02_verify_output_maintenance_f76dd14.txt`).
+- **Merge into main:** `b5b4351` (`--no-ff`, history preserved) with baseline commits
+  `581e2b6` + `ac21c38` — https://github.com/mayakilzy/Craft-PrairieOps-AI/commit/b5b4351
+- **Verification rerun on merged main:** exit 0, 8/8 steps, 296 tests, acceptance
+  P01 35/35 + P02 72/72 PASS (log: `P02_verify_output_merged_main.txt`).
+- All previous reports and evidence preserved (original P02, review-01, review-02 directories).
+- P03 starts from the merged baseline on a dedicated branch.
