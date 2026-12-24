@@ -1,39 +1,171 @@
 {
   "schema_version": 1,
   "plan_version": "1.0",
-  "active_phase": "P00",
+  "active_phase": "P03",
   "phases": [
     {
       "id": "P00",
       "name": "Foundation",
-      "state": "NOT_STARTED",
-      "approval": null,
-      "revision": null,
-      "evidence": null
+      "state": "APPROVED",
+      "approval": {
+        "approved_by": "Ayman (owner)",
+        "approved_at": "2026-12-22",
+        "channel": "owner review of docs/reports/P00_2026-12-22.md",
+        "note": "Approved together with the GitHub delivery protocol (see AGENTS.md)."
+      },
+      "revision": "35b14d5",
+      "evidence": {
+        "report": "docs/reports/P00_2026-12-22.md",
+        "verify_command": "python scripts/verify_phase.py P00",
+        "verify_exit_code": 0,
+        "tests_passed": 42,
+        "acceptance_output": "docs/reports/assets_p00/acceptance_output.txt",
+        "screenshots": "docs/reports/assets_p00/",
+        "remote": {
+          "app_repository": "https://github.com/mayakilzy/Craft-PrairieOps-AI",
+          "documentation_directory": "https://github.com/mayakilzy/repo-info/tree/main/Craft-PrairieOps-AI/P00"
+        }
+      }
     },
     {
       "id": "P01",
       "name": "Identity and governance",
-      "state": "NOT_STARTED",
-      "approval": null,
-      "revision": null,
-      "evidence": null
+      "state": "APPROVED",
+      "approval": {
+        "approved_by": "Ayman (owner)",
+        "approved_at": "2026-12-23",
+        "channel": "final review of review-02 corrective commit 6c98d9e (branch head d0ef882); report docs/reports/P01_REVIEW-02_2026-12-23.md",
+        "note": "P01 APPROVED — proceed to P02. No further corrective cycles; interpretations (consent categories, demo clock, PENDING scope withholding) accepted. Merge recorded in the documentation repository."
+      },
+      "revision": "6c98d9e",
+      "review_iterations": [
+        {
+          "id": "review-01",
+          "decision": "CHANGES_REQUIRED_BEFORE_APPROVAL",
+          "date": "2026-12-23",
+          "report": "docs/reports/P01_REVIEW-01_2026-12-23.md",
+          "tasks_completed": 6,
+          "corrective_revision": "ac64c64",
+          "verify_exit_code": 0,
+          "tests_passed": 150
+        },
+        {
+          "id": "review-02",
+          "decision": "FINAL_CORRECTIVE_ITERATION_ACCEPTED_ARCHITECTURE",
+          "date": "2026-12-23",
+          "report": "docs/reports/P01_REVIEW-02_2026-12-23.md",
+          "tasks_completed": 3,
+          "corrective_revision": "6c98d9e",
+          "verify_exit_code": 0,
+          "tests_passed": 159
+        }
+      ],
+      "evidence": {
+        "report": "docs/reports/P01_2026-12-22.md",
+        "branch": "p01-governance",
+        "verify_command": "python scripts/verify_phase.py P01",
+        "verify_exit_code": 0,
+        "tests_passed": 159,
+        "acceptance_output": "docs/reports/assets_p01/acceptance_output.txt",
+        "screenshots": "docs/reports/assets_p01/",
+        "remote": {
+          "app_repository": "https://github.com/mayakilzy/Craft-PrairieOps-AI",
+          "branch": "p01-governance",
+          "branch_url": "https://github.com/mayakilzy/Craft-PrairieOps-AI/tree/p01-governance",
+          "documentation_directory": "https://github.com/mayakilzy/repo-info/tree/main/Craft-PrairieOps-AI/P01"
+        }
+      }
     },
     {
       "id": "P02",
       "name": "Farm digital twin",
-      "state": "NOT_STARTED",
+      "state": "MERGED",
       "approval": null,
-      "revision": null,
-      "evidence": null
+      "revision": "f76dd14",
+      "evidence": {
+        "report": "docs/reports/P02_2026-12-23.md",
+        "branch": "p02-farm-digital-twin",
+        "verify_command": "python scripts/verify_phase.py P02",
+        "verify_exit_code": 0,
+        "tests_passed": 296,
+        "acceptance_output": "docs/reports/assets_p02/acceptance_output_review02.txt",
+        "screenshots": "docs/reports/assets_p02/",
+        "remote": {
+          "app_repository": "https://github.com/mayakilzy/Craft-PrairieOps-AI",
+          "branch": "p02-farm-digital-twin",
+          "branch_url": "https://github.com/mayakilzy/Craft-PrairieOps-AI/tree/p02-farm-digital-twin",
+          "documentation_directory": "https://github.com/mayakilzy/repo-info/tree/main/Craft-PrairieOps-AI/P02"
+        }
+      },
+      "review_iterations": [
+        {
+          "iteration": 1,
+          "date": "2026-12-23",
+          "reviewer": "ChatGPT (independent source review)",
+          "decision": "CHANGES REQUIRED",
+          "tasks": 6,
+          "corrective_note": "geometry/acreage consistency, geospatial validation completeness, import/export integrity, org-scoped references, lifecycle integrity (CAS/demo flag/create-only seeding), minimal UI controls",
+          "evidence": "docs/reports/P02_REVIEW-01_2026-12-23.md"
+        },
+        {
+          "iteration": 2,
+          "date": "2026-12-23",
+          "reviewer": "ChatGPT (independent source review)",
+          "decision": "CHANGES REQUIRED (final narrowly scoped)",
+          "tasks": 3,
+          "corrective_note": "geospatial correctness gaps (offset rectangles, hole extent, polygon-in-hole, tiny acreage), complete safe demo reset (demo seasons, disposable-import acknowledgment, ORM/migration metadata alignment), dependency-alert findings",
+          "evidence": "docs/reports/P02_REVIEW-02_2026-12-23.md"
+        },
+        {
+          "iteration": 3,
+          "date": "2026-12-23",
+          "reviewer": "ChatGPT (independent source review)",
+          "decision": "P02 APPROVED (subject to small pre-merge maintenance correction)",
+          "maintenance": "acreage persistence minimum, legacy zero-area safety, disposable_demo demo-mode guard (commit f76dd14, verify 8/8, 296 tests)",
+          "evidence": "docs/reports/P02_APPROVAL_2026-12-23.md"
+        }
+      ],
+      "merge_commit": "b5b4351"
     },
     {
       "id": "P03",
       "name": "Signals and prediction",
-      "state": "NOT_STARTED",
+      "state": "READY_FOR_REVIEW",
       "approval": null,
-      "revision": null,
-      "evidence": null
+      "revision": "c7e971a",
+      "branch": "p03-signals",
+      "started": "2026-12-23",
+      "scope": [
+        "A weather/climate signals (adapters, caching, injected clock)",
+        "B crop readiness + work-window engine",
+        "C minimal functional interface",
+        "D transparent predictive evaluation (Brier baseline)"
+      ],
+      "review_iterations": [
+        {
+          "iteration": 1,
+          "date": "2026-12-24",
+          "reviewer": "ChatGPT (independent source review of 839a8c8)",
+          "decision": "CHANGES_REQUIRED_BEFORE_APPROVAL",
+          "tasks": 6,
+          "corrective_note": "window eligibility/temporal coverage, authoritative confirmation, unified readiness and signal change handling, public ingest normalization, chronological evaluation gaps, state consistency + minimal interface",
+          "evidence": "docs/reports/P03_REVIEW-01_2026-12-24.md"
+        }
+      ],
+      "evidence": {
+        "report": "docs/reports/P03_2026-12-23.md",
+        "review01_report": "docs/reports/P03_REVIEW-01_2026-12-24.md",
+        "verify_output": "docs/reports/assets_p03/verify_output_review01.txt",
+        "acceptance_output": "docs/reports/assets_p03/acceptance_output_review01.txt",
+        "screenshots": [
+          "docs/reports/assets_p03/signals_weather_crop_desktop.png",
+          "docs/reports/assets_p03/signals_hypothetical_desktop.png",
+          "docs/reports/assets_p03/signals_confirmed_desktop.png",
+          "docs/reports/assets_p03/signals_weather_crop_mobile.png"
+        ],
+        "tests_passed": 398,
+        "acceptance_checks": "P01 35/35 + P02 72/72 + P03 37/37 PASS (review-01 run: 9/9 verify steps)"
+      }
     },
     {
       "id": "P04",
