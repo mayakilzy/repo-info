@@ -1,6 +1,6 @@
 # HANDOFF_PROMPT — Craft PrairieOps AI (session reconstruction)
 
-Last updated: 2026-12-24 (after the P04 review-01 corrective round).
+Last updated: 2026-12-24 (P04 APPROVED and MERGED; P05 started).
 This document is secret-free: it contains no credentials, tokens or
 private data. Everything needed to continue development reconstructs from
 GitHub alone.
@@ -38,13 +38,14 @@ approval gate between phases).
 
 ## Current state (verified 2026-12-24)
 
-- P00–P03: APPROVED and merged. `main` = `7fe0cb7` (P03 approval docs;
-  P03 merge commit `0979753`).
-- P04 (harvest constraint planner): implemented on branch
-  `p04-harvest-optimizer` from `main` and corrected through review-01:
-  initial implementation `106e5b3` (docs `ce20897`, lint-only cleanups
-  `3f22bec`) → review-01 corrections `15f565e` (docs `8ee9bdd`, branch
-  head). **READY_FOR_REVIEW — awaiting the owner's review.**
+- P00–P04: APPROVED and merged. `main` = `61d54f2` (P04 approval docs;
+  P04 merge commit `cbe4867`).
+- P04 approval trail: initial `106e5b3` → review-01 corrections
+  `15f565e` (docs `8ee9bdd`) → CONDITIONAL APPROVAL → pre-merge
+  maintenance `0a68853` (docs `206f053`) → merged `cbe4867` (approval
+  docs `61d54f2`). Gate 10/10 at the maintenance AND merged commits;
+  550 tests; acceptance 52/52 (160/0, 80/80, 160/0).
+  Evidence: `Craft-PrairieOps-AI/P04/` (phase, review-01, approval).
 - The planner consumes
   `api.app.modules.signals.eligibility.effective_window_eligibility` as
   its window-readiness contract (never the stored execution_ready flag
@@ -65,11 +66,11 @@ approval gate between phases).
 1. Clone both repositories (no credentials needed for reading):
    `git clone https://github.com/mayakilzy/Craft-PrairieOps-AI.git` and
    `git clone https://github.com/mayakilzy/repo-info.git`.
-2. Verify references: `git rev-parse main` → `7fe0cb7`; the active phase
-   branch `p04-harvest-optimizer` → head `8ee9bdd` (implementation
-   `15f565e`).
-3. `git checkout p04-harvest-optimizer` (create the local branch tracking
-   origin).
+2. Verify references: `git rev-parse main` → `61d54f2` (P04 approved);
+   the active phase branch is `p05-economics-decisions` (check
+   `git ls-remote` for its current head).
+3. `git checkout p05-economics-decisions` (create the local branch
+   tracking origin).
 4. Read, in order: `AGENTS.md`, `README.md`, `PROJECT_STATE.md`,
    `PROGRESS.json`, `MODULE_MAP.md`, `master-plan/ROADMAP.md`, the active
    phase file under `master-plan/phases/`
@@ -83,7 +84,7 @@ approval gate between phases).
    the git file modes may flip — `git config core.fileMode false` (and
    restore modes with `git ls-files --stage`) before ruff checks.
 6. Verify the baseline: `python scripts/verify_phase.py P04` → 10/10
-   steps, exit 0.
+   steps, exit 0 (the merged main baseline passes this).
 7. When push access is needed, ask Ayman to provide the GitHub token
    through a secure channel; keep it in `.secure/` (gitignored) and use a
    GIT_ASKPASS helper so it never appears in commands, URLs, logs or
@@ -101,11 +102,13 @@ approval gate between phases).
 
 ## Next actions
 
-1. Ayman/ChatGPT review of P04 review-01 (report:
-   `Craft-PrairieOps-AI/P04/review-01/P04_REVIEW-01_report.md`).
-2. If approved → merge `p04-harvest-optimizer` into `main` (no force),
-   record the approval, then start P05 (economics and decision memory)
-   from the new baseline.
-3. If further corrections are required → same branch, new review-NN pass.
-4. Separate maintenance follow-up (not a phase blocker): the remaining
+1. Complete P05 (economics and decision memory) on
+   `p05-economics-decisions` per
+   `Craft-PrairieOps-AI/phases/P05_ECONOMICS_DECISIONS.md`: scenario
+   branches, Decimal/CAD comparator, versioned approval, decision and
+   outcome ledger, scoped events, comparison UI. Stop at
+   READY_FOR_REVIEW.
+2. Ayman/ChatGPT review of P05 when published (evidence under
+   `Craft-PrairieOps-AI/P05/`).
+3. Separate maintenance follow-up (not a phase blocker): the remaining
    Dependabot alert #1 (moderate) on the application repository.
