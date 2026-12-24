@@ -1,9 +1,9 @@
 # HANDOFF_PROMPT — Craft PrairieOps AI (session reconstruction)
 
-Last updated: 2026-12-24 (after P03 review-02 final corrections). This
-document is secret-free: it contains no credentials, tokens or private
-data. Everything needed to continue development reconstructs from GitHub
-alone.
+Last updated: 2026-12-24 (after the P03 approval and merge; P04 started).
+This document is secret-free: it contains no credentials, tokens or
+private data. Everything needed to continue development reconstructs from
+GitHub alone.
 
 ## Project
 
@@ -38,46 +38,53 @@ approval gate between phases).
 
 ## Current state (verified 2026-12-24)
 
-- P00, P01, P02: APPROVED and merged. `main` = `ac21c38` (P02 merged at
-  `b5b4351`).
-- P03 (climate and crop signals, readiness and prediction): implemented on
-  branch `p03-signals`. Review history: initial `839a8c8` → review-01
-  CHANGES REQUIRED (six tasks, corrected at `c7e971a`, docs `38b4fc0`) →
-  review-02 FINAL CORRECTIONS REQUIRED (four tasks: rule version
-  lifecycle, atomic confirmation + legacy safety, mode-aware operational
-  evidence, issued-at evaluation cutoff — all corrected at `ae8845d`;
-  docs commit `c90992e` is the branch head).
-  **READY_FOR_REVIEW — awaiting the owner's final review.**
-- Verification at `ae8845d`: `python scripts/verify_phase.py P03` → exit 0,
-  9/9 steps, **423 tests passed** (125 unit / 266 integration / 32 UI);
-  acceptance P01 35/35 + P02 72/72 + P03 37/37 PASS.
-- Evidence: `Craft-PrairieOps-AI/P03/` (phase),
-  `Craft-PrairieOps-AI/P03/review-01/` and
-  `Craft-PrairieOps-AI/P03/review-02/` (corrective iterations) in the
-  docs repository.
-- No merge to `main` and no P04 work before approval.
+- P00, P01, P02, P03: APPROVED and merged. `main` = `7fe0cb7` (P03
+  approval docs; P03 merge commit `0979753`).
+- P03 approval trail: initial `839a8c8` → review-01 corrections
+  `c7e971a` (docs `38b4fc0`) → review-02 final corrections `ae8845d`
+  (docs `c90992e`, 423 tests) → ChatGPT CONDITIONAL APPROVAL → pre-merge
+  maintenance `7c262c8` (authoritative rule version for legacy
+  multi-active databases; fail-closed unresolved signal provenance;
+  431 tests) → merged `0979753` → approval docs `7fe0cb7`.
+- Verification on the maintenance commit AND the merged baseline:
+  `python scripts/verify_phase.py P03` → exit 0, 9/9 steps,
+  **431 tests passed** (129 unit / 266 integration / 32 UI); acceptance
+  P01 35/35 + P02 72/72 + P03 37/37 PASS.
+- P04 (harvest constraint planner): in development on branch
+  `p04-harvest-optimizer` from `main` (`7fe0cb7`) per
+  `master-plan/phases/P04_HARVEST_OPTIMIZER.md` — plan snapshots, greedy
+  baseline, improvement engine, independent verifier, replanning, farm
+  portal. The planner consumes
+  `api.app.modules.signals.eligibility.effective_window_eligibility` as
+  its window-readiness contract (never the stored execution_ready flag
+  alone).
+- Evidence: `Craft-PrairieOps-AI/P03/` (phase + review-01 + review-02 +
+  approval directories) in the docs repository.
 
 ## Reconstruction steps for a new session
 
 1. Clone both repositories (no credentials needed for reading):
    `git clone https://github.com/mayakilzy/Craft-PrairieOps-AI.git` and
    `git clone https://github.com/mayakilzy/repo-info.git`.
-2. Verify references: `git rev-parse main` → `ac21c38`;
-   `git rev-parse origin/p03-signals` → `c90992e` (history:
-   `15088bd` → review-01 code `c7e971a` → docs `38b4fc0` →
-   review-02 code `ae8845d` → docs `c90992e`).
-3. `git checkout p03-signals` (create the local branch tracking origin).
+2. Verify references: `git rev-parse main` → `7fe0cb7` (P03 approved:
+   merge `0979753` ← maintenance `7c262c8` ← review-02 `ae8845d`/`c90992e`
+   ← review-01 `c7e971a`/`38b4fc0`); the active phase branch is
+   `p04-harvest-optimizer` (check `git ls-remote` for its current head).
+3. `git checkout p04-harvest-optimizer` (create the local branch tracking
+   origin; if it does not exist yet, branch it from `main`).
 4. Read, in order: `AGENTS.md`, `README.md`, `PROJECT_STATE.md`,
    `PROGRESS.json`, `MODULE_MAP.md`, `master-plan/ROADMAP.md`, the active
-   phase file under `master-plan/phases/`, the latest phase report under
-   `docs/reports/` (P03_REVIEW-02_2026-12-24.md), and the specs the phase
-   references.
+   phase file under `master-plan/phases/` (P04_HARVEST_OPTIMIZER.md), the
+   latest phase report under `docs/reports/`
+   (P03_APPROVAL_2026-12-24.md), and the specs the phase references
+   (ENGINES.md §2–3, CONTRACTS.md, QA.md, fixtures/planner_case.json).
 5. Set up the environment: `bash scripts/setup.sh` (pinned deps, migrations
-   through `p03_0007`, demo seed, web build). Python 3.12, Node ≥ 20,
+   through the current head, demo seed, web build). Python 3.12, Node ≥ 20,
    Playwright Chromium required. If the sandbox was recycled, the git file
    modes may flip — `git config core.fileMode false` (and restore modes
    with `git ls-files --stage`) before ruff checks.
-6. Verify the baseline: `python scripts/verify_phase.py P03` → 9/9 steps.
+6. Verify the baseline: `python scripts/verify_phase.py P03` → 9/9 steps
+   (P04 extends the same verification mechanism once implemented).
 7. When push access is needed, ask Ayman to provide the GitHub token
    through a secure channel; keep it in `.secure/` (gitignored) and use a
    GIT_ASKPASS helper so it never appears in commands, URLs, logs or
@@ -95,13 +102,14 @@ approval gate between phases).
 
 ## Next actions
 
-1. Ayman/ChatGPT final review of P03 review-02 (report:
-   `Craft-PrairieOps-AI/P03/review-02/P03_REVIEW-02_report.md`).
-2. If approved → merge `p03-signals` into `main` (fast-forward or merge
-   commit without force), record the approval, then start P04 (harvest
-   optimizer) from the new baseline. The P04 planner should consume
+1. GLM implements P04 (harvest constraint planner) on
+   `p04-harvest-optimizer` per the master plan and the B/C/D/E parts of
+   the approved instruction; publish phase evidence under
+   `Craft-PrairieOps-AI/P04/` and stop at READY_FOR_REVIEW.
+2. The P04 planner must consume
    `api.app.modules.signals.eligibility.effective_window_eligibility`
    for window readiness rather than the stored execution_ready boolean.
-3. If further corrections are required → same branch, new review-NN pass.
+3. Ayman/ChatGPT review P04 when published (report will be
+   `Craft-PrairieOps-AI/P04/P04_report.md`).
 4. Separate maintenance follow-up (not a phase blocker): the remaining
    Dependabot alert #1 (moderate) on the application repository.
